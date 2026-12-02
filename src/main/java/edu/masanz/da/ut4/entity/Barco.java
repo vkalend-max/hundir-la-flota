@@ -8,15 +8,15 @@ public class Barco {
 
     private int fila;
     private int columna;
-    private boolean esVertical;
+    private boolean vertical;
     private int longitud;
     private int vidas;
     private String color;
 
-    public Barco(int fila, int columna, boolean esVertical, int longitud, String color) {
+    public Barco(int fila, int columna, boolean vertical, int longitud, String color) {
         this.fila = fila;
         this.columna = columna;
-        this.esVertical = esVertical;
+        this.vertical = vertical;
         this.longitud = longitud;
         if(longitud < Util.LONG_MIN_BARCO){
             this.longitud = Util.LONG_MIN_BARCO;
@@ -33,9 +33,9 @@ public class Barco {
         this.fila = generador.nextInt(0, Util.ALTURA_TABLERO);
         this.columna = generador.nextInt(0, Util.ANCHURA_TABLERO);
         if(generador.nextInt(0,2) == 0){
-            this.esVertical = true;
+            this.vertical = true;
         } else {
-            this.esVertical = false;
+            this.vertical = false;
         }
         this.longitud = generador.nextInt(Util.LONG_MIN_BARCO, Util.LONG_MAX_BARCO+1);
         this.vidas = Util.VIDAS_BARCO;
@@ -49,12 +49,82 @@ public class Barco {
         }
     }
 
+    // region getters
+
+    public int getFila() {
+        return fila;
+    }
+
+    public int getColumna() {
+        return columna;
+    }
+
+    public boolean isVertical() {
+        return vertical;
+    }
+
+    public int getLongitud() {
+        return longitud;
+    }
+
+    public int getVidas() {
+        return vidas;
+    }
+
+    public String getColor() {
+        return color;
+    }
+
+    // endregion
+
+    public boolean estaEn(int fila, int columna){
+//        for (int i = 0; i < Util.ALTURA_TABLERO; i++) {
+//            for (int j = 0; j < Util.ANCHURA_TABLERO; j++) {
+//                if (this.fila + i == fila && this.columna + j == columna){
+//                    return true;
+//                }
+//            }
+//        }
+
+        if (vertical){
+            if (this.columna != columna) {return false;}
+            if (fila < this.fila) {return false;}
+            if (fila >= this.fila + longitud){return false;}
+//            for (int i = 0; i < longitud; i++) {
+//                if (this.fila + i == fila){
+//                    return true;
+//                }
+//            }
+        }else {
+            if (this.fila != fila){ return false;}
+            if (columna < this.columna) {return false;}
+            if (columna >= this.columna + longitud){return false;}
+        }
+        return true;
+    }
+
+    public void tocado(int numBarco , String nombreJugador){
+        if (vidas > 0){
+            vidas--;
+//            String txt = String .format("El barco [%d] de %s ha sido tocado", numBarco , nombreJugador);
+//            System.out.println(txt);
+            System.out.printf("El barco [%d] de %s ha sido tocado\", numBarco , nombreJugador");
+
+            if (vidas == 0) {hundido(); }
+        }
+
+    }
+
+    public void hundido() {
+        System.out.println("¡Y HUNDIDO!");
+    }
+
     @Override
     public String toString() {
         return this.color + "Barco{" +
                 "fila: \"" + fila + "\"" +
                 ", columna: \"" + columna + "\"" +
-                ", esVertical: \"" + esVertical + "\"" +
+                ", esVertical: \"" + vertical + "\"" +
                 ", longitud: \"" + longitud + "\"" +
                 ", vidas: \"" + vidas + "\"" +
                 '}' + Util.RESET;
